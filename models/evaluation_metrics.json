@@ -1,0 +1,765 @@
+{
+  "generated_at": "2026-11-26 19:26:15",
+  "test_samples": 600,
+  "majority_class_rate": 0.755,
+  "models": {
+    "engagement": {
+      "name": "Gradient Boosting",
+      "target": "campaign_engagement_rate",
+      "cv_primary_metric": "r2",
+      "cv_results": [
+        {
+          "model": "Dummy (mean)",
+          "cv_r2_mean": -0.0015,
+          "cv_r2_std": 0.0019,
+          "cv_mae_mean": 1.8937,
+          "cv_mae_std": 0.0447,
+          "cv_rmse_mean": 2.3963,
+          "cv_rmse_std": 0.0658,
+          "seconds": 0.5
+        },
+        {
+          "model": "Ridge",
+          "cv_r2_mean": 0.6395,
+          "cv_r2_std": 0.0278,
+          "cv_mae_mean": 1.082,
+          "cv_mae_std": 0.0371,
+          "cv_rmse_mean": 1.4361,
+          "cv_rmse_std": 0.0606,
+          "seconds": 0.5
+        },
+        {
+          "model": "Random Forest",
+          "cv_r2_mean": 0.6259,
+          "cv_r2_std": 0.0179,
+          "cv_mae_mean": 1.0974,
+          "cv_mae_std": 0.0269,
+          "cv_rmse_mean": 1.4641,
+          "cv_rmse_std": 0.0515,
+          "seconds": 21.9
+        },
+        {
+          "model": "Gradient Boosting",
+          "cv_r2_mean": 0.6526,
+          "cv_r2_std": 0.0207,
+          "cv_mae_mean": 1.0561,
+          "cv_mae_std": 0.0185,
+          "cv_rmse_mean": 1.41,
+          "cv_rmse_std": 0.0373,
+          "seconds": 15.0
+        },
+        {
+          "model": "Hist Gradient Boosting",
+          "cv_r2_mean": 0.6357,
+          "cv_r2_std": 0.0177,
+          "cv_mae_mean": 1.0737,
+          "cv_mae_std": 0.0285,
+          "cv_rmse_mean": 1.4444,
+          "cv_rmse_std": 0.0438,
+          "seconds": 9.3
+        }
+      ],
+      "tuned": [
+        {
+          "model": "Gradient Boosting",
+          "cv_untuned": 0.6526,
+          "cv_r2_best": 0.6545,
+          "cv_best_std": 0.0224,
+          "best_params": {
+            "learning_rate": 0.07383981379311205,
+            "max_depth": 3,
+            "min_samples_leaf": 5,
+            "n_estimators": 100,
+            "subsample": 0.7
+          },
+          "seconds": 152.4
+        },
+        {
+          "model": "Ridge",
+          "cv_untuned": 0.6395,
+          "cv_r2_best": 0.641,
+          "cv_best_std": 0.0282,
+          "best_params": {
+            "alpha": 10.129197956845726
+          },
+          "seconds": 7.8
+        }
+      ],
+      "best_params": {
+        "learning_rate": 0.07383981379311205,
+        "max_depth": 3,
+        "min_samples_leaf": 5,
+        "n_estimators": 100,
+        "subsample": 0.7
+      },
+      "mae": 1.1348,
+      "rmse": 1.5464,
+      "r2_score": 0.6184,
+      "baseline": {
+        "mae": 1.9303,
+        "rmse": 2.5051,
+        "r2_score": -0.0013
+      },
+      "permutation_importances": [
+        {
+          "feature": "historical_engagement_rate",
+          "importance": 0.8117,
+          "std": 0.0304
+        },
+        {
+          "feature": "content_format",
+          "importance": 0.2727,
+          "std": 0.0158
+        },
+        {
+          "feature": "est_collaboration_cost",
+          "importance": 0.0266,
+          "std": 0.0062
+        },
+        {
+          "feature": "posting_hour",
+          "importance": 0.0217,
+          "std": 0.007
+        },
+        {
+          "feature": "historical_avg_likes",
+          "importance": 0.0206,
+          "std": 0.0042
+        },
+        {
+          "feature": "hashtag_count",
+          "importance": 0.0172,
+          "std": 0.0024
+        },
+        {
+          "feature": "product_category",
+          "importance": 0.0151,
+          "std": 0.0034
+        },
+        {
+          "feature": "historical_avg_comments",
+          "importance": 0.0139,
+          "std": 0.0017
+        },
+        {
+          "feature": "influencer_niche",
+          "importance": 0.0132,
+          "std": 0.0015
+        },
+        {
+          "feature": "follower_count",
+          "importance": 0.0085,
+          "std": 0.0022
+        },
+        {
+          "feature": "is_paid_partnership_label",
+          "importance": 0.0034,
+          "std": 0.0009
+        },
+        {
+          "feature": "duration_days",
+          "importance": 0.0017,
+          "std": 0.0008
+        },
+        {
+          "feature": "num_media_items",
+          "importance": 0.0006,
+          "std": 0.0002
+        },
+        {
+          "feature": "caption_length",
+          "importance": 0.0005,
+          "std": 0.0018
+        },
+        {
+          "feature": "production_cost",
+          "importance": 0.0001,
+          "std": 0.0014
+        },
+        {
+          "feature": "has_discount_code",
+          "importance": 0.0,
+          "std": 0.0001
+        },
+        {
+          "feature": "avg_order_value",
+          "importance": -0.0001,
+          "std": 0.0007
+        },
+        {
+          "feature": "has_call_to_action",
+          "importance": -0.0001,
+          "std": 0.0004
+        },
+        {
+          "feature": "posting_day_of_week",
+          "importance": -0.0003,
+          "std": 0.0003
+        }
+      ],
+      "top_features": [
+        {
+          "feature": "historical_engagement_rate",
+          "importance": 0.8117,
+          "std": 0.0304
+        },
+        {
+          "feature": "content_format",
+          "importance": 0.2727,
+          "std": 0.0158
+        },
+        {
+          "feature": "est_collaboration_cost",
+          "importance": 0.0266,
+          "std": 0.0062
+        },
+        {
+          "feature": "posting_hour",
+          "importance": 0.0217,
+          "std": 0.007
+        },
+        {
+          "feature": "historical_avg_likes",
+          "importance": 0.0206,
+          "std": 0.0042
+        },
+        {
+          "feature": "hashtag_count",
+          "importance": 0.0172,
+          "std": 0.0024
+        },
+        {
+          "feature": "product_category",
+          "importance": 0.0151,
+          "std": 0.0034
+        },
+        {
+          "feature": "historical_avg_comments",
+          "importance": 0.0139,
+          "std": 0.0017
+        },
+        {
+          "feature": "influencer_niche",
+          "importance": 0.0132,
+          "std": 0.0015
+        },
+        {
+          "feature": "follower_count",
+          "importance": 0.0085,
+          "std": 0.0022
+        }
+      ],
+      "plots": [
+        "plots/engagement_actual_vs_predicted.png",
+        "plots/engagement_residuals.png"
+      ]
+    },
+    "roi": {
+      "name": "Hist Gradient Boosting",
+      "target": "roi_percentage",
+      "cv_primary_metric": "r2",
+      "cv_results": [
+        {
+          "model": "Dummy (mean)",
+          "cv_r2_mean": -0.0011,
+          "cv_r2_std": 0.0014,
+          "cv_mae_mean": 194.854,
+          "cv_mae_std": 5.8046,
+          "cv_rmse_mean": 335.9113,
+          "cv_rmse_std": 25.8889,
+          "seconds": 0.5
+        },
+        {
+          "model": "Ridge",
+          "cv_r2_mean": 0.5071,
+          "cv_r2_std": 0.0605,
+          "cv_mae_mean": 128.8987,
+          "cv_mae_std": 2.6535,
+          "cv_rmse_mean": 234.5773,
+          "cv_rmse_std": 15.3741,
+          "seconds": 0.6
+        },
+        {
+          "model": "Random Forest",
+          "cv_r2_mean": 0.61,
+          "cv_r2_std": 0.0484,
+          "cv_mae_mean": 84.8241,
+          "cv_mae_std": 4.2992,
+          "cv_rmse_mean": 208.6983,
+          "cv_rmse_std": 14.9337,
+          "seconds": 22.3
+        },
+        {
+          "model": "Gradient Boosting",
+          "cv_r2_mean": 0.5928,
+          "cv_r2_std": 0.1004,
+          "cv_mae_mean": 85.3456,
+          "cv_mae_std": 6.5367,
+          "cv_rmse_mean": 211.1932,
+          "cv_rmse_std": 18.9534,
+          "seconds": 15.5
+        },
+        {
+          "model": "Hist Gradient Boosting",
+          "cv_r2_mean": 0.5974,
+          "cv_r2_std": 0.1025,
+          "cv_mae_mean": 84.0111,
+          "cv_mae_std": 7.7659,
+          "cv_rmse_mean": 209.7635,
+          "cv_rmse_std": 14.7076,
+          "seconds": 7.6
+        }
+      ],
+      "tuned": [
+        {
+          "model": "Random Forest",
+          "cv_untuned": 0.61,
+          "cv_r2_best": 0.61,
+          "cv_best_std": 0.0484,
+          "best_params": {
+            "min_samples_leaf": 1,
+            "max_features": 0.5,
+            "max_depth": null
+          },
+          "seconds": 147.2
+        },
+        {
+          "model": "Hist Gradient Boosting",
+          "cv_untuned": 0.5974,
+          "cv_r2_best": 0.6229,
+          "cv_best_std": 0.0543,
+          "best_params": {
+            "l2_regularization": 0.12604664585649453,
+            "learning_rate": 0.17399186257026641,
+            "max_iter": 400,
+            "max_leaf_nodes": 31,
+            "min_samples_leaf": 40
+          },
+          "seconds": 124.1
+        }
+      ],
+      "best_params": {
+        "l2_regularization": 0.12604664585649453,
+        "learning_rate": 0.17399186257026641,
+        "max_iter": 400,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 40
+      },
+      "mae": 88.4505,
+      "rmse": 197.6063,
+      "r2_score": 0.6729,
+      "baseline": {
+        "mae": 203.6115,
+        "rmse": 345.6591,
+        "r2_score": -0.0008
+      },
+      "permutation_importances": [
+        {
+          "feature": "avg_order_value",
+          "importance": 1.0586,
+          "std": 0.0563
+        },
+        {
+          "feature": "content_format",
+          "importance": 0.2037,
+          "std": 0.0204
+        },
+        {
+          "feature": "historical_avg_likes",
+          "importance": 0.1706,
+          "std": 0.0221
+        },
+        {
+          "feature": "est_collaboration_cost",
+          "importance": 0.1299,
+          "std": 0.0247
+        },
+        {
+          "feature": "historical_avg_comments",
+          "importance": 0.0897,
+          "std": 0.0298
+        },
+        {
+          "feature": "product_category",
+          "importance": 0.0522,
+          "std": 0.0083
+        },
+        {
+          "feature": "has_discount_code",
+          "importance": 0.0201,
+          "std": 0.0038
+        },
+        {
+          "feature": "follower_count",
+          "importance": 0.0127,
+          "std": 0.0034
+        },
+        {
+          "feature": "influencer_niche",
+          "importance": 0.0095,
+          "std": 0.0059
+        },
+        {
+          "feature": "historical_engagement_rate",
+          "importance": 0.0022,
+          "std": 0.0007
+        },
+        {
+          "feature": "caption_length",
+          "importance": 0.002,
+          "std": 0.0029
+        },
+        {
+          "feature": "production_cost",
+          "importance": 0.0019,
+          "std": 0.0106
+        },
+        {
+          "feature": "num_media_items",
+          "importance": 0.0002,
+          "std": 0.001
+        },
+        {
+          "feature": "is_paid_partnership_label",
+          "importance": 0.0,
+          "std": 0.0
+        },
+        {
+          "feature": "posting_hour",
+          "importance": -0.0004,
+          "std": 0.0014
+        },
+        {
+          "feature": "posting_day_of_week",
+          "importance": -0.0005,
+          "std": 0.0004
+        },
+        {
+          "feature": "duration_days",
+          "importance": -0.0009,
+          "std": 0.0003
+        },
+        {
+          "feature": "has_call_to_action",
+          "importance": -0.0035,
+          "std": 0.002
+        },
+        {
+          "feature": "hashtag_count",
+          "importance": -0.0048,
+          "std": 0.0019
+        }
+      ],
+      "top_features": [
+        {
+          "feature": "avg_order_value",
+          "importance": 1.0586,
+          "std": 0.0563
+        },
+        {
+          "feature": "content_format",
+          "importance": 0.2037,
+          "std": 0.0204
+        },
+        {
+          "feature": "historical_avg_likes",
+          "importance": 0.1706,
+          "std": 0.0221
+        },
+        {
+          "feature": "est_collaboration_cost",
+          "importance": 0.1299,
+          "std": 0.0247
+        },
+        {
+          "feature": "historical_avg_comments",
+          "importance": 0.0897,
+          "std": 0.0298
+        },
+        {
+          "feature": "product_category",
+          "importance": 0.0522,
+          "std": 0.0083
+        },
+        {
+          "feature": "has_discount_code",
+          "importance": 0.0201,
+          "std": 0.0038
+        },
+        {
+          "feature": "follower_count",
+          "importance": 0.0127,
+          "std": 0.0034
+        },
+        {
+          "feature": "influencer_niche",
+          "importance": 0.0095,
+          "std": 0.0059
+        },
+        {
+          "feature": "historical_engagement_rate",
+          "importance": 0.0022,
+          "std": 0.0007
+        }
+      ],
+      "plots": [
+        "plots/roi_actual_vs_predicted.png",
+        "plots/roi_residuals.png"
+      ]
+    },
+    "classifier": {
+      "name": "Logistic Regression (balanced)",
+      "target": "is_successful",
+      "cv_primary_metric": "roc_auc",
+      "cv_results": [
+        {
+          "model": "Dummy (most frequent)",
+          "cv_roc_auc_mean": 0.5,
+          "cv_roc_auc_std": 0.0,
+          "cv_pr_auc_mean": 0.245,
+          "cv_pr_auc_std": 0.001,
+          "cv_f1_mean": 0.0,
+          "cv_f1_std": 0.0,
+          "seconds": 0.7
+        },
+        {
+          "model": "Logistic Regression (balanced)",
+          "cv_roc_auc_mean": 0.9777,
+          "cv_roc_auc_std": 0.004,
+          "cv_pr_auc_mean": 0.9257,
+          "cv_pr_auc_std": 0.0217,
+          "cv_f1_mean": 0.8759,
+          "cv_f1_std": 0.0157,
+          "seconds": 1.3
+        },
+        {
+          "model": "Random Forest (balanced)",
+          "cv_roc_auc_mean": 0.9715,
+          "cv_roc_auc_std": 0.0049,
+          "cv_pr_auc_mean": 0.9086,
+          "cv_pr_auc_std": 0.0134,
+          "cv_f1_mean": 0.8675,
+          "cv_f1_std": 0.0148,
+          "seconds": 7.2
+        },
+        {
+          "model": "Hist Gradient Boosting (balanced)",
+          "cv_roc_auc_mean": 0.9747,
+          "cv_roc_auc_std": 0.0052,
+          "cv_pr_auc_mean": 0.9233,
+          "cv_pr_auc_std": 0.0148,
+          "cv_f1_mean": 0.8661,
+          "cv_f1_std": 0.0119,
+          "seconds": 30.2
+        }
+      ],
+      "tuned": [
+        {
+          "model": "Logistic Regression (balanced)",
+          "cv_untuned": 0.9777,
+          "cv_roc_auc_best": 0.978,
+          "cv_best_std": 0.0031,
+          "best_params": {
+            "C": 75.7947995334801
+          },
+          "seconds": 14.1
+        },
+        {
+          "model": "Hist Gradient Boosting (balanced)",
+          "cv_untuned": 0.9747,
+          "cv_roc_auc_best": 0.9762,
+          "cv_best_std": 0.0039,
+          "best_params": {
+            "l2_regularization": 0.48696409415208936,
+            "learning_rate": 0.024520114718375053,
+            "max_iter": 200,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 20
+          },
+          "seconds": 293.5
+        }
+      ],
+      "best_params": {
+        "C": 75.7947995334801
+      },
+      "decision_threshold": 0.62,
+      "cv_f1_at_threshold": 0.8849,
+      "accuracy": 0.925,
+      "precision": 0.8036,
+      "recall": 0.9184,
+      "f1_score": 0.8571,
+      "roc_auc": 0.9802,
+      "pr_auc": 0.9423,
+      "confusion_matrix": [
+        [
+          420,
+          33
+        ],
+        [
+          12,
+          135
+        ]
+      ],
+      "baseline": {
+        "accuracy": 0.755,
+        "f1_score": 0.0,
+        "roc_auc": 0.5,
+        "pr_auc": 0.245
+      },
+      "permutation_importances": [
+        {
+          "feature": "product_category",
+          "importance": 0.2234,
+          "std": 0.0161
+        },
+        {
+          "feature": "est_collaboration_cost",
+          "importance": 0.1396,
+          "std": 0.0094
+        },
+        {
+          "feature": "follower_count",
+          "importance": 0.1098,
+          "std": 0.0115
+        },
+        {
+          "feature": "avg_order_value",
+          "importance": 0.0528,
+          "std": 0.0061
+        },
+        {
+          "feature": "historical_avg_likes",
+          "importance": 0.0361,
+          "std": 0.0056
+        },
+        {
+          "feature": "content_format",
+          "importance": 0.0285,
+          "std": 0.0028
+        },
+        {
+          "feature": "influencer_niche",
+          "importance": 0.0133,
+          "std": 0.002
+        },
+        {
+          "feature": "production_cost",
+          "importance": 0.0078,
+          "std": 0.0027
+        },
+        {
+          "feature": "has_discount_code",
+          "importance": 0.0027,
+          "std": 0.0003
+        },
+        {
+          "feature": "historical_avg_comments",
+          "importance": 0.0008,
+          "std": 0.0003
+        },
+        {
+          "feature": "caption_length",
+          "importance": 0.0006,
+          "std": 0.0003
+        },
+        {
+          "feature": "posting_hour",
+          "importance": 0.0006,
+          "std": 0.0005
+        },
+        {
+          "feature": "historical_engagement_rate",
+          "importance": 0.0003,
+          "std": 0.0001
+        },
+        {
+          "feature": "num_media_items",
+          "importance": 0.0002,
+          "std": 0.0004
+        },
+        {
+          "feature": "hashtag_count",
+          "importance": 0.0001,
+          "std": 0.0006
+        },
+        {
+          "feature": "posting_day_of_week",
+          "importance": 0.0001,
+          "std": 0.0002
+        },
+        {
+          "feature": "duration_days",
+          "importance": 0.0,
+          "std": 0.0002
+        },
+        {
+          "feature": "is_paid_partnership_label",
+          "importance": -0.0,
+          "std": 0.0
+        },
+        {
+          "feature": "has_call_to_action",
+          "importance": -0.0011,
+          "std": 0.0007
+        }
+      ],
+      "top_features": [
+        {
+          "feature": "product_category",
+          "importance": 0.2234,
+          "std": 0.0161
+        },
+        {
+          "feature": "est_collaboration_cost",
+          "importance": 0.1396,
+          "std": 0.0094
+        },
+        {
+          "feature": "follower_count",
+          "importance": 0.1098,
+          "std": 0.0115
+        },
+        {
+          "feature": "avg_order_value",
+          "importance": 0.0528,
+          "std": 0.0061
+        },
+        {
+          "feature": "historical_avg_likes",
+          "importance": 0.0361,
+          "std": 0.0056
+        },
+        {
+          "feature": "content_format",
+          "importance": 0.0285,
+          "std": 0.0028
+        },
+        {
+          "feature": "influencer_niche",
+          "importance": 0.0133,
+          "std": 0.002
+        },
+        {
+          "feature": "production_cost",
+          "importance": 0.0078,
+          "std": 0.0027
+        },
+        {
+          "feature": "has_discount_code",
+          "importance": 0.0027,
+          "std": 0.0003
+        },
+        {
+          "feature": "historical_avg_comments",
+          "importance": 0.0008,
+          "std": 0.0003
+        }
+      ],
+      "plots": [
+        "plots/classifier_confusion_matrix.png",
+        "plots/classifier_roc.png",
+        "plots/classifier_pr.png"
+      ]
+    }
+  }
+}

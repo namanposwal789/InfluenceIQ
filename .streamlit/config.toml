@@ -1,0 +1,27 @@
+# InfluenceIQ design tokens for Streamlit's native widgets (inputs, selects, sliders, tabs, tables, buttons).
+# Custom HTML components use the same values as CSS variables in frontend/styles.py.
+[theme]
+base = "dark"
+primaryColor = "#8B5CF6"
+backgroundColor = "#0B0F19"
+secondaryBackgroundColor = "#182132"
+textColor = "#F3F4F6"
+borderColor = "#263244"
+dataframeBorderColor = "#263244"
+dataframeHeaderBackgroundColor = "#182132"
+showWidgetBorder = true
+font = "Inter, sans-serif"
+headingFont = "Inter, sans-serif"
+baseFontSize = 14
+baseRadius = "8px"
+buttonRadius = "8px"
+greenColor = "#10B981"
+redColor = "#EF4444"
+orangeColor = "#F59E0B"
+violetColor = "#8B5CF6"
+linkColor = "#A78BFA"
+chartCategoricalColors = ["#8B5CF6", "#10B981", "#3B82F6", "#F59E0B", "#EF4444", "#06B6D4", "#EC4899", "#9CA3AF"]
+
+[theme.sidebar]
+backgroundColor = "#0F172A"
+secondaryBackgroundColor = "#182132"

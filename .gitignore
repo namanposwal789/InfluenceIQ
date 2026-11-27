@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+venv/
+env/
+ENV/
+*.db
+*.sqlite3
+.pytest_cache/
+.coverage
+htmlcov/
+.DS_Store
+Thumbs.db
+
+
+# Personal prompt log, not part of the submission
+CLAUDE_CODE_PROMPTS.md
